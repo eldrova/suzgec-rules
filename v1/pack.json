@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "packInfo": {
-    "version": 5,
-    "date": "2026-11-01"
+    "version": 6,
+    "date": "2026-12-02"
   },
   "rules": [
     {
@@ -120,7 +120,7 @@
       "target": "linkDomain",
       "matchType": "regex",
       "textForm": "raw",
-      "pattern": "\\.(bet|casino|poker)$",
+      "pattern": "\\.(bet|casino|poker|vip)$",
       "action": "junk",
       "source": "pack",
       "category": "gambling"
@@ -200,7 +200,7 @@
       "target": "body",
       "matchType": "regex",
       "textForm": "folded",
-      "pattern": "casibom|pusulabet|poliwin|\\w*betting\\b",
+      "pattern": "casibom|pusulabet|poliwin|caspop|\\w*betting\\b",
       "action": "junk",
       "source": "pack",
       "category": "gambling"
@@ -231,6 +231,16 @@
       "matchType": "regex",
       "textForm": "folded",
       "pattern": "(?:hediye|deneme)\\s*ile\\s*oyna|siralamada\\s*yerini\\s*al",
+      "action": "junk",
+      "source": "pack",
+      "category": "gambling"
+    },
+    {
+      "id": "gambling.freespin-misspelled",
+      "target": "body",
+      "matchType": "regex",
+      "textForm": "folded",
+      "pattern": "fre{1,2}\\s*s[pq]i?n",
       "action": "junk",
       "source": "pack",
       "category": "gambling"
@@ -477,6 +487,46 @@
         "action": "junk",
         "source": "pack",
         "category": "phishing"
+      },
+      {
+        "id": "gambling.weak.cash-code",
+        "target": "body",
+        "matchType": "regex",
+        "textForm": "folded",
+        "pattern": "\\bna?ki?t\\s*k[oa]d",
+        "action": "junk",
+        "source": "pack",
+        "category": "gambling"
+      },
+      {
+        "id": "gambling.weak.free-gift",
+        "target": "body",
+        "matchType": "regex",
+        "textForm": "folded",
+        "pattern": "kosulsuz\\s*kap\\b|\\bbdv\\b",
+        "action": "junk",
+        "source": "pack",
+        "category": "gambling"
+      },
+      {
+        "id": "gambling.weak.no-deposit",
+        "target": "body",
+        "matchType": "regex",
+        "textForm": "folded",
+        "pattern": "ya[dt]i?ri?msiz",
+        "action": "junk",
+        "source": "pack",
+        "category": "gambling"
+      },
+      {
+        "id": "gambling.weak.brands",
+        "target": "body",
+        "matchType": "regex",
+        "textForm": "folded",
+        "pattern": "luxor|\\bcpop\\b",
+        "action": "junk",
+        "source": "pack",
+        "category": "gambling"
       }
     ],
     "recognizedSenders": [],
