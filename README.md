@@ -5,4 +5,6 @@ Signed rule packs for the Süzgeç iOS SMS filter. The app downloads them from G
 - `v1/pack.json`: the current pack, for schema version 1.
 - `v1/pack.json.sig`: the base64 signature of those exact bytes.
 
-This repository holds rules only: no message samples, no code and no keys.
+- `privacy.html` and `support.html`: the app's privacy policy and support page.
+
+This repository holds rules and those two pages only: no message samples, no code and no keys.
